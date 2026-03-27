@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload — Admin ShopLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+<aside class="admin-sidebar">
+  <div class="admin-logo">Shop<span>Lab</span> <small>Admin</small></div>
+  <nav class="admin-nav">
+    <a href="/admin">📊 Dashboard</a>
+    <a href="/admin/products">📦 Produits</a>
+    <a href="/admin/users">👥 Utilisateurs</a>
+    <a href="/admin/orders">🧾 Commandes</a>
+    <a href="/admin/sql">🗄️ SQL Console</a>
+    <a href="/admin/upload-form" class="active">📁 Upload</a>
+    <hr>
+    <a href="/">← Boutique</a>
+    <a href="/auth/logout">Déconnexion</a>
+  </nav>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar"><h1>📁 Upload de fichiers</h1></div>
+  <div class="admin-section">
+    <p>Uploadez des fichiers pour les produits. <strong>Tous les formats sont acceptés.</strong></p>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Sélectionner un fichier</label>
+        <input type="file" id="fileInput" name="file">
+      </div>
+      <button type="button" onclick="uploadFile()" class="btn-primary">Uploader</button>
+    </form>
+    <div id="uploadResult" style="margin-top:1rem"></div>
+    <div class="admin-section" style="margin-top:2rem">
+      <h3>Fichiers uploadés récemment</h3>
+      <p><a href="/uploads/" target="_blank">📂 Parcourir /uploads/</a></p>
+    </div>
+  </div>
+</main>
+<script>
+async function uploadFile() {
+  const file = document.getElementById('fileInput').files[0];
+  if (!file) return alert('Choisissez un fichier');
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch('/admin/upload', { method: 'POST', body: fd });
+  const data = await res.json();
+  const div = document.getElementById('uploadResult');
+  if (data.success) {
+    div.innerHTML = `<div class="alert alert-success">✅ Fichier uploadé : <a href="${data.path}" target="_blank">${data.filename}</a> (${data.size} bytes)</div>`;
+  } else {
+    div.innerHTML = `<div class="alert alert-error">Erreur: ${data.error}</div>`;
+  }
+}
+</script>
+</body>
+</html>

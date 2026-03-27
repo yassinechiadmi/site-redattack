@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title: 'Mes commandes', search: '' }) %>
+
+<section class="page-header">
+  <h1>Mes commandes</h1>
+</section>
+
+<section class="account-section">
+  <% if (success) { %>
+  <div class="alert alert-success">✅ <%= success %></div>
+  <% } %>
+
+  <% if (orders.length === 0) { %>
+    <div class="empty-state">
+      <p>Vous n'avez pas encore de commandes.</p>
+      <a href="/products" class="btn-primary">Commencer mes achats</a>
+    </div>
+  <% } else { %>
+    <% orders.forEach(order => { %>
+    <div class="order-card">
+      <div class="order-header">
+        <span class="order-id">Commande #<%= order.id %></span>
+        <span class="order-status status-<%= order.status %>"><%= order.status %></span>
+        <span class="order-date"><%= new Date(order.created_at).toLocaleDateString('fr-FR') %></span>
+        <strong class="order-total"><%= Number(order.total).toFixed(2) %> €</strong>
+      </div>
+      <% if (order.items && order.items.length > 0) { %>
+      <div class="order-items">
+        <% order.items.forEach(item => { %>
+        <div class="order-item-row">
+          <span><%= item.name %></span>
+          <span>× <%= item.quantity %></span>
+          <span><%= Number(item.price).toFixed(2) %> €</span>
+        </div>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: shoplab_app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=db
+      - DB_USER=shoplab
+      - DB_PASSWORD=shoplab123
+      - DB_NAME=shoplab
+      - SESSION_SECRET=supersecretkey123
+      - ADMIN_TOKEN=admin-debug-token-2024
+    volumes:
+      - ./src/public/uploads:/app/src/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: shoplab_db
+    environment:
+      - MYSQL_ROOT_PASSWORD=root123
+      - MYSQL_DATABASE=shoplab
+      - MYSQL_USER=shoplab
+      - MYSQL_PASSWORD=shoplab123
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
+      - shoplab_db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: shoplab_pma
+    ports:
+      - "8080:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=root
+      - PMA_PASSWORD=root123
+    depends_on:
+      - db
+
+volumes:
+  shoplab_db_data:

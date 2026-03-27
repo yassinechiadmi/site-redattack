@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: 'Mot de passe oublié', search: '' }) %>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Réinitialiser le mot de passe</h1>
+    <% if (message) { %>
+    <div class="alert alert-info"><%= message %></div>
+    <% } %>
+    <form action="/auth/forgot" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Adresse email</label>
+        <input type="email" name="email" placeholder="votre@email.com" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Envoyer le lien</button>
+    </form>
+    <div class="auth-links">
+      <a href="/auth/login">Retour à la connexion</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

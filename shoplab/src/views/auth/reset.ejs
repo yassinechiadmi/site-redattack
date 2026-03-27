@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: 'Nouveau mot de passe', search: '' }) %>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Nouveau mot de passe</h1>
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form action="/auth/reset" method="POST" class="auth-form">
+      <input type="hidden" name="token" value="<%= token %>">
+      <input type="hidden" name="email" value="<%= email %>">
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" name="password" placeholder="Votre nouveau mot de passe" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Valider</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

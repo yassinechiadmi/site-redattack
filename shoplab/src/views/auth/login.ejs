@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title: 'Connexion', search: '' }) %>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Connexion</h1>
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form action="/auth/login" method="POST" class="auth-form">
+      <input type="hidden" name="next" value="<%= next %>">
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" placeholder="Ex: alice" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-primary btn-full">Se connecter</button>
+    </form>
+    <div class="auth-links">
+      <a href="/auth/forgot">Mot de passe oublié ?</a>
+      <a href="/auth/register">Créer un compte</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

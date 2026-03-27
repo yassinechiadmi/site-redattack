@@ -1,0 +1,81 @@
+<%- include('partials/header', { title: 'Catalogue', search }) %>
+
+<section class="page-header">
+  <h1>Catalogue</h1>
+  <p>Tous nos produits high-tech</p>
+</section>
+
+<section class="shop-layout">
+  <!-- Sidebar filtres -->
+  <aside class="shop-sidebar">
+    <h3>Filtrer</h3>
+    <form action="/products" method="GET">
+      <div class="filter-group">
+        <label>Catégorie</label>
+        <select name="category" onchange="this.form.submit()">
+          <option value="">Toutes</option>
+          <% categories.forEach(c => { %>
+          <option value="<%= c.category %>" <%= category === c.category ? 'selected' : '' %>><%= c.category %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Trier par</label>
+        <select name="sort" onchange="this.form.submit()">
+          <option value="id">Par défaut</option>
+          <option value="price" <%= sort === 'price' ? 'selected' : '' %>>Prix ↑</option>
+          <option value="price DESC" <%= sort === 'price DESC' ? 'selected' : '' %>>Prix ↓</option>
+          <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Nom A→Z</option>
+        </select>
+      </div>
+      <% if (search) { %>
+      <input type="hidden" name="search" value="<%= search %>">
+      <% } %>
+    </form>
+
+    <% if (search) { %>
+    <!-- XSS réfléchi : search affiché sans échappement dans un contexte JS -->
+    <script>
+      var currentSearch = "<%= search %>";
+      document.title = "Résultats pour: " + currentSearch;
+    </script>
+    <p class="search-info">Résultats pour : <strong><%= search %></strong></p>
+    <% } %>
+  </aside>
+
+  <!-- Grille produits -->
+  <div class="shop-main">
+    <p class="results-count"><%= products.length %> produit(s) trouvé(s)</p>
+    <div class="products-grid">
+      <% if (products.length === 0) { %>
+        <p class="empty-state">Aucun produit trouvé.</p>
+      <% } %>
+      <% products.forEach(p => { %>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-emoji">🛍️</span>
+          <span class="product-badge"><%= p.category %></span>
+          <% if (p.stock < 5) { %><span class="product-badge badge-red">Stock limité</span><% } %>
+        </div>
+        <div class="product-info">
+          <h3><%= p.name %></h3>
+          <p class="product-desc"><%= p.description.substring(0, 70) %>...</p>
+          <div class="product-footer">
+            <strong class="product-price"><%= Number(p.price).toFixed(2) %> €</strong>
+            <div class="product-actions">
+              <a href="/product/<%= p.id %>" class="btn-sm">Voir</a>
+              <form action="/cart/add" method="POST" style="display:inline">
+                <input type="hidden" name="productId" value="<%= p.id %>">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn-sm btn-cart">🛒</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

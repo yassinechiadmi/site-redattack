@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title: 'Mon profil', search: '' }) %>
+
+<section class="page-header">
+  <h1>Mon profil</h1>
+</section>
+
+<section class="account-section">
+  <% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+  <% } %>
+
+  <div class="account-card">
+    <h2>Informations personnelles</h2>
+    <form action="/account/profile" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <input type="text" value="<%= profile.username %>" disabled>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" value="<%= profile.email %>" required>
+      </div>
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" name="password" placeholder="Laisser vide pour ne pas changer">
+      </div>
+      <div class="form-group">
+        <label>Rôle</label>
+        <input type="text" value="<%= profile.role %>" disabled>
+      </div>
+      <div class="form-group">
+        <label>Membre depuis</label>
+        <input type="text" value="<%= new Date(profile.created_at).toLocaleDateString('fr-FR') %>" disabled>
+      </div>
+      <button type="submit" class="btn-primary">Mettre à jour</button>
+    </form>
+  </div>
+
+  <div class="account-nav">
+    <a href="/account/orders" class="btn-sm">Mes commandes</a>
+    <a href="/auth/logout" class="btn-sm btn-danger">Déconnexion</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,57 @@
+<%- include('partials/header', { title: 'Panier', search: '' }) %>
+
+<section class="page-header">
+  <h1>Mon Panier</h1>
+</section>
+
+<section class="cart-section">
+  <% if (!cart || cart.length === 0) { %>
+    <div class="empty-cart">
+      <span class="empty-icon">🛒</span>
+      <h2>Votre panier est vide</h2>
+      <a href="/products" class="btn-primary">Continuer mes achats</a>
+    </div>
+  <% } else { %>
+    <div class="cart-grid">
+      <div class="cart-items">
+        <% cart.forEach(item => { %>
+        <div class="cart-item">
+          <div class="cart-item-emoji">🛍️</div>
+          <div class="cart-item-info">
+            <h3><%= item.name %></h3>
+            <p class="cart-item-cat"><%= item.category %></p>
+            <p class="cart-item-price"><%= Number(item.price).toFixed(2) %> € × <%= item.quantity %></p>
+          </div>
+          <div class="cart-item-total">
+            <strong><%= (item.price * item.quantity).toFixed(2) %> €</strong>
+            <form action="/cart/remove" method="POST">
+              <input type="hidden" name="productId" value="<%= item.id %>">
+              <button type="submit" class="btn-remove">✕</button>
+            </form>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+
+      <div class="cart-summary">
+        <h3>Récapitulatif</h3>
+        <% const total = cart.reduce((s, i) => s + i.price * i.quantity, 0) %>
+        <div class="summary-row"><span>Sous-total</span><span><%= total.toFixed(2) %> €</span></div>
+        <div class="summary-row"><span>Livraison</span><span><%= total >= 99 ? 'Gratuite' : '5,99 €' %></span></div>
+        <div class="summary-row summary-total">
+          <strong>Total</strong>
+          <strong><%= (total >= 99 ? total : total + 5.99).toFixed(2) %> €</strong>
+        </div>
+        <% if (typeof user !== 'undefined' && user) { %>
+          <form action="/checkout" method="POST">
+            <button type="submit" class="btn-primary btn-full">Commander →</button>
+          </form>
+        <% } else { %>
+          <a href="/auth/login?next=/cart" class="btn-primary btn-full">Se connecter pour commander</a>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

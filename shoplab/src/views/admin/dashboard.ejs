@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — ShopLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="admin-logo">Shop<span>Lab</span> <small>Admin</small></div>
+  <nav class="admin-nav">
+    <a href="/admin" class="active">📊 Dashboard</a>
+    <a href="/admin/products">📦 Produits</a>
+    <a href="/admin/users">👥 Utilisateurs</a>
+    <a href="/admin/orders">🧾 Commandes</a>
+    <a href="/admin/sql">🗄️ SQL Console</a>
+    <a href="/admin/upload-form">📁 Upload</a>
+    <hr>
+    <a href="/">← Boutique</a>
+    <a href="/auth/logout">Déconnexion</a>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <div class="admin-topbar">
+    <h1>Dashboard</h1>
+    <span>Connecté : <strong><%= user.username %></strong></span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-icon">👥</span>
+      <div>
+        <h3><%= userCount %></h3>
+        <p>Utilisateurs</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">📦</span>
+      <div>
+        <h3><%= productCount %></h3>
+        <p>Produits</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🧾</span>
+      <div>
+        <h3><%= orderCount %></h3>
+        <p>Commandes</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">💰</span>
+      <div>
+        <h3><%= Number(revenue).toFixed(0) %> €</h3>
+        <p>Revenus</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Commandes récentes</h2>
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Client</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead>
+      <tbody>
+        <% recentOrders.forEach(o => { %>
+        <tr>
+          <td>#<%= o.id %></td>
+          <td><%= o.username %></td>
+          <td><%= Number(o.total).toFixed(2) %> €</td>
+          <td><span class="status-<%= o.status %>"><%= o.status %></span></td>
+          <td><%= new Date(o.created_at).toLocaleDateString('fr-FR') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

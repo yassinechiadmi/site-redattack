@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' — ShopLab' : 'ShopLab' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">Shop<span>Lab</span></a>
+    <nav class="main-nav">
+      <a href="/products">Boutique</a>
+      <a href="/page?name=about">À propos</a>
+      <a href="/page?name=contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-bar">
+        <form action="/products" method="GET">
+          <input type="text" name="search" placeholder="Rechercher..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+          <button type="submit">🔍</button>
+        </form>
+      </div>
+      <a href="/cart" class="cart-icon">
+        🛒 <span class="cart-count"><%= typeof cart !== 'undefined' ? cart.length : 0 %></span>
+      </a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <div class="user-menu">
+          <span class="user-name">👤 <%= user.username %></span>
+          <div class="dropdown">
+            <a href="/account/profile">Mon profil</a>
+            <a href="/account/orders">Mes commandes</a>
+            <% if (user.role === 'admin') { %><a href="/admin">⚙️ Admin</a><% } %>
+            <a href="/auth/logout">Déconnexion</a>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/auth/login" class="btn-login">Connexion</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<main>

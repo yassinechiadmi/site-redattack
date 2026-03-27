@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Utilisateurs — Admin ShopLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+<aside class="admin-sidebar">
+  <div class="admin-logo">Shop<span>Lab</span> <small>Admin</small></div>
+  <nav class="admin-nav">
+    <a href="/admin">📊 Dashboard</a>
+    <a href="/admin/products">📦 Produits</a>
+    <a href="/admin/users" class="active">👥 Utilisateurs</a>
+    <a href="/admin/orders">🧾 Commandes</a>
+    <a href="/admin/sql">🗄️ SQL Console</a>
+    <a href="/admin/upload-form">📁 Upload</a>
+    <hr>
+    <a href="/">← Boutique</a>
+    <a href="/auth/logout">Déconnexion</a>
+  </nav>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar"><h1>Utilisateurs</h1></div>
+  <% if (typeof message !== 'undefined' && message) { %>
+  <div class="alert alert-success"><%= message %></div>
+  <% } %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>ID</th><th>Username</th><th>Email</th><th>Mot de passe</th><th>Rôle</th><th>Dernière co.</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.id %></td>
+        <td><%= u.username %></td>
+        <td><%= u.email %></td>
+        <!-- Mot de passe affiché en clair dans l'admin -->
+        <td><code><%= u.password %></code></td>
+        <td><span class="role-badge role-<%= u.role %>"><%= u.role %></span></td>
+        <td><%= u.last_login ? new Date(u.last_login).toLocaleString('fr-FR') : 'Jamais' %></td>
+        <td>
+          <button onclick="editUser(<%= JSON.stringify(u) %>)" class="btn-sm">Modifier</button>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <!-- Modal d'édition -->
+  <div id="editModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2>Modifier l'utilisateur</h2>
+      <form id="editForm" method="POST" class="auth-form">
+        <div class="form-group"><label>Username</label><input type="text" name="username" id="edit-username"></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" id="edit-email"></div>
+        <div class="form-group"><label>Mot de passe</label><input type="text" name="password" id="edit-password"></div>
+        <div class="form-group"><label>Rôle</label>
+          <select name="role" id="edit-role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <button type="submit" class="btn-primary">Sauvegarder</button>
+          <button type="button" onclick="closeModal()" class="btn-sm">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<script>
+function editUser(u) {
+  document.getElementById('editModal').style.display = 'flex';
+  document.getElementById('editForm').action = '/admin/users/' + u.id;
+  document.getElementById('edit-username').value = u.username;
+  document.getElementById('edit-email').value = u.email;
+  document.getElementById('edit-password').value = u.password;
+  document.getElementById('edit-role').value = u.role;
+}
+function closeModal() {
+  document.getElementById('editModal').style.display = 'none';
+}
+</script>
+</body>
+</html>

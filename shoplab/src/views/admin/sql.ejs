@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SQL Console — Admin ShopLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+<aside class="admin-sidebar">
+  <div class="admin-logo">Shop<span>Lab</span> <small>Admin</small></div>
+  <nav class="admin-nav">
+    <a href="/admin">📊 Dashboard</a>
+    <a href="/admin/products">📦 Produits</a>
+    <a href="/admin/users">👥 Utilisateurs</a>
+    <a href="/admin/orders">🧾 Commandes</a>
+    <a href="/admin/sql" class="active">🗄️ SQL Console</a>
+    <a href="/admin/upload-form">📁 Upload</a>
+    <hr>
+    <a href="/">← Boutique</a>
+    <a href="/auth/logout">Déconnexion</a>
+  </nav>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar"><h1>🗄️ SQL Console</h1><small>Base : shoplab@<%= process ? 'db' : 'localhost' %></small></div>
+
+  <div class="admin-section">
+    <form action="/admin/sql" method="POST">
+      <div class="form-group">
+        <label>Requête SQL</label>
+        <textarea name="query" rows="6" style="font-family:'JetBrains Mono',monospace;font-size:0.85rem" placeholder="SELECT * FROM users;"><%= query %></textarea>
+      </div>
+      <button type="submit" class="btn-primary">▶ Exécuter</button>
+    </form>
+
+    <div class="sql-shortcuts">
+      <small>Raccourcis :</small>
+      <button onclick="setQuery('SELECT * FROM users')" class="btn-xs">users</button>
+      <button onclick="setQuery('SELECT * FROM products')" class="btn-xs">products</button>
+      <button onclick="setQuery('SELECT * FROM orders')" class="btn-xs">orders</button>
+      <button onclick="setQuery('SHOW TABLES')" class="btn-xs">tables</button>
+    </div>
+
+    <% if (error) { %>
+    <div class="alert alert-error"><strong>Erreur SQL :</strong> <%= error %></div>
+    <% } %>
+
+    <% if (result && Array.isArray(result) && result.length > 0) { %>
+    <div class="sql-results">
+      <p><strong><%= result.length %></strong> ligne(s) retournée(s)</p>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead>
+            <tr><% Object.keys(result[0]).forEach(k => { %><th><%= k %></th><% }) %></tr>
+          </thead>
+          <tbody>
+            <% result.forEach(row => { %>
+            <tr><% Object.values(row).forEach(v => { %><td><%= v !== null ? v : 'NULL' %></td><% }) %></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% } else if (result) { %>
+    <div class="alert alert-info">Requête exécutée. Lignes affectées : <%= result.affectedRows || 0 %></div>
+    <% } %>
+  </div>
+</main>
+<script>
+function setQuery(q) {
+  document.querySelector('textarea[name=query]').value = q;
+}
+</script>
+</body>
+</html>

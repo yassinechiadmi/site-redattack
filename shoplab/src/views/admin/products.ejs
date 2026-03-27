@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Produits — Admin ShopLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+<aside class="admin-sidebar">
+  <div class="admin-logo">Shop<span>Lab</span> <small>Admin</small></div>
+  <nav class="admin-nav">
+    <a href="/admin">📊 Dashboard</a>
+    <a href="/admin/products" class="active">📦 Produits</a>
+    <a href="/admin/users">👥 Utilisateurs</a>
+    <a href="/admin/orders">🧾 Commandes</a>
+    <a href="/admin/sql">🗄️ SQL Console</a>
+    <a href="/admin/upload-form">📁 Upload</a>
+    <hr>
+    <a href="/">← Boutique</a>
+    <a href="/auth/logout">Déconnexion</a>
+  </nav>
+</aside>
+<main class="admin-main">
+  <div class="admin-topbar"><h1>Produits</h1></div>
+  <% if (message) { %><div class="alert alert-success"><%= message %></div><% } %>
+
+  <div class="admin-section">
+    <h2>Ajouter un produit</h2>
+    <!-- Upload sans validation d'extension -->
+    <form action="/admin/products/add" method="POST" enctype="multipart/form-data" class="admin-form">
+      <div class="form-row">
+        <div class="form-group"><label>Nom</label><input type="text" name="name" required></div>
+        <div class="form-group"><label>Prix (€)</label><input type="number" name="price" step="0.01" required></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea name="description" rows="3"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Stock</label><input type="number" name="stock" value="0"></div>
+        <div class="form-group"><label>Catégorie</label><input type="text" name="category"></div>
+      </div>
+      <div class="form-group">
+        <label>Image (tous formats acceptés)</label>
+        <input type="file" name="image">
+      </div>
+      <button type="submit" class="btn-primary">Ajouter</button>
+    </form>
+  </div>
+
+  <div class="admin-section">
+    <h2>Liste des produits</h2>
+    <table class="admin-table">
+      <thead><tr><th>ID</th><th>Nom</th><th>Prix</th><th>Stock</th><th>Catégorie</th></tr></thead>
+      <tbody>
+        <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><a href="/product/<%= p.id %>"><%= p.name %></a></td>
+          <td><%= Number(p.price).toFixed(2) %> €</td>
+          <td class="<%= p.stock < 5 ? 'low-stock' : '' %>"><%= p.stock %></td>
+          <td><%= p.category %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

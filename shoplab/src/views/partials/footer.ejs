@@ -1,0 +1,32 @@
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Shop<span>Lab</span></h4>
+      <p>Votre boutique high-tech de confiance.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Liens</h4>
+      <a href="/products">Catalogue</a>
+      <a href="/page?name=about">À propos</a>
+      <a href="/page?name=contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <form action="/newsletter" method="POST" class="newsletter-form">
+        <input type="email" name="email" placeholder="votre@email.com" required>
+        <!-- webhook_url pour intégrations (SSRF possible) -->
+        <input type="hidden" name="webhook_url" value="">
+        <button type="submit">S'abonner</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 ShopLab — v1.0 — Node.js powered</p>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
